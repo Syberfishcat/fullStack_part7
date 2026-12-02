@@ -1,16 +1,17 @@
-import { useField } from '../hooks'
+import { useAnecdotes, useField } from '../hooks'
 import { useNavigate } from "react-router"
 
 
-const CreateNew = ({ addAnecdote }) => {
+const CreateNew = () => {
   const navigate = useNavigate()
+  const { addAnecdote } = useAnecdotes()
   const { reset: resetContent, ...content } = useField('text')
   const { reset: resetAuthor, ...author } = useField('text')
   const { reset: resetInfo, ...info} = useField('text')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    addAnecdote({
+    await addAnecdote({
       content: content.value,
       author: author.value,
       info: info.value,

@@ -31,5 +31,10 @@ export const useAnecdotes = () => {
         setAnecdotes(prev => prev.concat(saved))
     }
 
-    return { anecdotes, addAnecdote }
+    const deleteAnecdote = async (id) => {
+        await anecdoteService.remove(id)
+        setAnecdotes(prev => prev.filter(a => a.id !== id))
+    }
+
+    return { anecdotes, addAnecdote, deleteAnecdote }
 }
