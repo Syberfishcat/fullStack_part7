@@ -9,6 +9,7 @@ import blogService from './services/blogs'
 import loginService from './services/login'
 import Blog from './components/Blog'
 import ErrorBoundary from './components/ErrorBoundary'
+import NotFound from './components/NotFound'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -178,6 +179,7 @@ const App = () => {
             <Blog blog={blog} user={user}
               handleLike={handleLike} handleDelete={handleDelete} />
           } />
+          <Route path='*' element={<NotFound />}/>
         </Routes>
       </ErrorBoundary>
     </Container>

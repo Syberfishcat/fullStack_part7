@@ -1,8 +1,9 @@
+import NotFound from './NotFound'
 import { Card, CardContent, Typography, Button, Box } from '@mui/material'
 
 const Blog = ({ blog, user, handleLike, handleDelete }) => {
   if(!blog) {
-    return null
+    return <NotFound />
   }
 
   const canDelete = user?.username === blog.user.username
