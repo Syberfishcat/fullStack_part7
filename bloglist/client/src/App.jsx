@@ -8,6 +8,7 @@ import Notification from './components/Notification'
 import blogService from './services/blogs'
 import loginService from './services/login'
 import Blog from './components/Blog'
+import ErrorBoundary from './components/ErrorBoundary'
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -160,24 +161,25 @@ const App = () => {
       </AppBar>
 
       <Notification notification={notification} />
-
-      <Routes>
-        <Route path='/' element={<BlogList blogs={blogs} />} />
-        <Route path='/create' element={
-          user ? <NewBlog onBlogCreated={handleCreate} /> : <Navigate replace to='/login' />
-        } />
-        <Route path='/login' element={
-          <LoginForm
-            username={username} password={password}
-            setUsername={setUsername} setPassword={setPassword}
-            handleLogin={handleLogin}
-          />
-        } />
-        <Route path='/blogs/:id' element={
-          <Blog blog={blog} user={user}
-            handleLike={handleLike} handleDelete={handleDelete} />
-        } />
-      </Routes>
+      <ErrorBoundary>
+        <Routes>
+          <Route path='/' element={<BlogList blogs={blogs} />} />
+          <Route path='/create' element={
+            user ? <NewBlog onBlogCreated={handleCreate} /> : <Navigate replace to='/login' />
+          } />
+          <Route path='/login' element={
+            <LoginForm
+              username={username} password={password}
+              setUsername={setUsername} setPassword={setPassword}
+              handleLogin={handleLogin}
+            />
+          } />
+          <Route path='/blogs/:id' element={
+            <Blog blog={blog} user={user}
+              handleLike={handleLike} handleDelete={handleDelete} />
+          } />
+        </Routes>
+      </ErrorBoundary>
     </Container>
   )
 }
