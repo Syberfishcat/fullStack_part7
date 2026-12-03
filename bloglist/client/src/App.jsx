@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Container, AppBar, Toolbar, Typography, Button } from '@mui/material'
-import { Routes, Route, Link, useNavigate, useMatch, Navigate } from 'react-router-dom'
+import {
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+  useMatch,
+  Navigate
+} from 'react-router-dom'
 import BlogList from './components/BlogList'
 import LoginForm from './components/LoginForm'
 import NewBlog from './components/NewBlog'
@@ -20,17 +27,13 @@ const App = () => {
   const navigate = useNavigate()
 
   const match = useMatch('/blogs/:id')
-  const blog = match
-    ? blogs.find(b => b.id === match.params.id)
-    : null
+  const blog = match ? blogs.find(b => b.id === match.params.id) : null
 
   useEffect(() => {
     const fetchBlogs = async () => {
       const blogs = await blogService.getAll()
 
-      setBlogs(
-        [...blogs].sort((a, b) => b.likes - a.likes)
-      )
+      setBlogs([...blogs].sort((a, b) => b.likes - a.likes))
     }
 
     fetchBlogs()
@@ -38,7 +41,7 @@ const App = () => {
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loginedUser')
-    if(loggedUserJSON) {
+    if (loggedUserJSON) {
       const loggedUser = JSON.parse(loggedUserJSON)
 
       setUser(loggedUser)
@@ -57,7 +60,7 @@ const App = () => {
     }, 5000)
   }
 
-  const handleLogin = async (event) => {
+  const handleLogin = async event => {
     event.preventDefault()
     try {
       const user = await loginService.login({ username, password })
@@ -67,11 +70,8 @@ const App = () => {
       setUsername('')
       setPassword('')
       navigate('/')
-    }catch {
-      showNotification(
-        'wrong username or password',
-        'error'
-      )
+    } catch {
+      showNotification('wrong username or password', 'error')
     }
   }
 
@@ -91,11 +91,8 @@ const App = () => {
         `a new blog ${createdNewBlog.title} by ${createdNewBlog.author} added`,
         'success'
       )
-    }catch(e) {
-      showNotification(
-        e.message,
-        'error'
-      )
+    } catch (e) {
+      showNotification(e.message, 'error')
     }
   }
 
@@ -112,11 +109,8 @@ const App = () => {
           item.id === blog.id ? { ...item, ...updatedBlog } : item
         )
       )
-    }catch(e) {
-      showNotification(
-        e.message,
-        'error'
-      )
+    } catch (e) {
+      showNotification(e.message, 'error')
     }
   }
 
@@ -129,18 +123,13 @@ const App = () => {
       return
     }
 
-    try{
+    try {
       await blogService.deleteBlog(blog.id)
 
-      setBlogs(blogs =>
-        blogs.filter(item => item.id !== blog.id)
-      )
+      setBlogs(blogs => blogs.filter(item => item.id !== blog.id))
       navigate('/')
-    }catch(e) {
-      showNotification(
-        e.message,
-        'error'
-      )
+    } catch (e) {
+      showNotification(e.message, 'error')
     }
   }
 
@@ -151,13 +140,23 @@ const App = () => {
           <Typography variant='h6' sx={{ flexGrow: 1 }}>
             Blog App
           </Typography>
-          <Button color='inherit' component={Link} to='/'>blogs</Button>
-          {user
-            ? <>
-              <Button color='inherit' component={Link} to='/create'>new blog</Button>
-              <Button color='inherit' onClick={handleLogout}>logout</Button>
+          <Button color='inherit' component={Link} to='/'>
+            blogs
+          </Button>
+          {user ? (
+            <>
+              <Button color='inherit' component={Link} to='/create'>
+                new blog
+              </Button>
+              <Button color='inherit' onClick={handleLogout}>
+                logout
+              </Button>
             </>
-            : <Button color='inherit' component={Link} to='/login'>login</Button>}
+          ) : (
+            <Button color='inherit' component={Link} to='/login'>
+              login
+            </Button>
+          )}
         </Toolbar>
       </AppBar>
 
@@ -165,21 +164,40 @@ const App = () => {
       <ErrorBoundary>
         <Routes>
           <Route path='/' element={<BlogList blogs={blogs} />} />
-          <Route path='/create' element={
-            user ? <NewBlog onBlogCreated={handleCreate} /> : <Navigate replace to='/login' />
-          } />
-          <Route path='/login' element={
-            <LoginForm
-              username={username} password={password}
-              setUsername={setUsername} setPassword={setPassword}
-              handleLogin={handleLogin}
-            />
-          } />
-          <Route path='/blogs/:id' element={
-            <Blog blog={blog} user={user}
-              handleLike={handleLike} handleDelete={handleDelete} />
-          } />
-          <Route path='*' element={<NotFound />}/>
+          <Route
+            path='/create'
+            element={
+              user ? (
+                <NewBlog onBlogCreated={handleCreate} />
+              ) : (
+                <Navigate replace to='/login' />
+              )
+            }
+          />
+          <Route
+            path='/login'
+            element={
+              <LoginForm
+                username={username}
+                password={password}
+                setUsername={setUsername}
+                setPassword={setPassword}
+                handleLogin={handleLogin}
+              />
+            }
+          />
+          <Route
+            path='/blogs/:id'
+            element={
+              <Blog
+                blog={blog}
+                user={user}
+                handleLike={handleLike}
+                handleDelete={handleDelete}
+              />
+            }
+          />
+          <Route path='*' element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
     </Container>

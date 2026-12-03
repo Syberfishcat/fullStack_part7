@@ -6,7 +6,7 @@ test('<NewBlog /> calls onSubmit', async () => {
   const user = userEvent.setup()
   const onBlogCreated = vi.fn()
 
-  render(<NewBlog onBlogCreated={onBlogCreated}/>)
+  render(<NewBlog onBlogCreated={onBlogCreated} />)
 
   let input = screen.getByLabelText('title')
   await user.type(input, 'testing create a blog')

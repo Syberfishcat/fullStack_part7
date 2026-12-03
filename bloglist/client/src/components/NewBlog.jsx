@@ -19,17 +19,23 @@ const NewBlog = ({ onBlogCreated }) => {
       <h2>create new</h2>
       <form onSubmit={handleCreate}>
         <TextField
-          label='title' fullWidth margin='dense'
+          label='title'
+          fullWidth
+          margin='dense'
           value={title}
           onChange={({ target }) => setTitle(target.value)}
         />
         <TextField
-          label='author' fullWidth margin='dense'
+          label='author'
+          fullWidth
+          margin='dense'
           value={author}
           onChange={({ target }) => setAuthor(target.value)}
         />
         <TextField
-          label='url' fullWidth margin='dense'
+          label='url'
+          fullWidth
+          margin='dense'
           value={url}
           onChange={({ target }) => setUrl(target.value)}
         />

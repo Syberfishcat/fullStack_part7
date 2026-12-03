@@ -1,11 +1,11 @@
 import { Alert } from '@mui/material'
 
 const Notification = ({ notification }) => {
-  if(notification === null) {
+  if (notification === null) {
     return null
   }
 
-  return(
+  return (
     <Alert severity={notification.type} sx={{ my: 2 }}>
       {notification.message}
     </Alert>

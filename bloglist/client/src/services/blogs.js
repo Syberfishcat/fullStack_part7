@@ -12,7 +12,7 @@ const getAll = async () => {
   return response.data
 }
 
-const create = async (newBlog) => {
+const create = async newBlog => {
   const config = {
     headers: { Authorization: token }
   }
@@ -29,7 +29,7 @@ const deleteBlog = async id => {
   const config = {
     headers: { Authorization: token }
   }
-  await axios.delete(baseUrl + '/' + id,  config)
+  await axios.delete(baseUrl + '/' + id, config)
 }
 
 export default { getAll, create, setToken, modify, deleteBlog }
