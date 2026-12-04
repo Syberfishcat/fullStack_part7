@@ -7,6 +7,7 @@ const blog = {
   author: 'yqs',
   url: 'https://homepages.cwi.nl/~storm/teaching/reader/Dijkstra68.pdf',
   likes: 5,
+  comments: [],
   user: {
     username: 'tester',
     name: 'testName'

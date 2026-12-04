@@ -48,6 +48,14 @@ const Blog = ({ blog, user, handleLike, handleDelete }) => {
             </Button>
           )}
         </Box>
+        <Typography variant='h6' sx={{ mt: 3 }}>
+          comments
+        </Typography>
+        <ul>
+          {blog.comments.map((comment, index) => (
+            <li key={index}>{comment}</li>
+          ))}
+        </ul>
       </CardContent>
     </Card>
   )
