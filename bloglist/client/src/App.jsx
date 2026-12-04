@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNotificationActions } from './stores/notificationStore'
+import { useBlogs, useBlogActions } from './stores/blogStore'
 import { Container, AppBar, Toolbar, Typography, Button } from '@mui/material'
 import {
   Routes,
@@ -20,7 +21,8 @@ import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 
 const App = () => {
-  const [blogs, setBlogs] = useState([])
+  const blogs = useBlogs()
+  const { initialize, createBlog } = useBlogActions()
   const [user, setUser] = useState(null)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -30,14 +32,8 @@ const App = () => {
   const blog = match ? blogs.find(b => b.id === match.params.id) : null
 
   useEffect(() => {
-    const fetchBlogs = async () => {
-      const blogs = await blogService.getAll()
-
-      setBlogs([...blogs].sort((a, b) => b.likes - a.likes))
-    }
-
-    fetchBlogs()
-  }, [])
+    initialize()
+  }, [initialize])
 
   useEffect(() => {
     const loggedUserJSON = window.localStorage.getItem('loginedUser')
@@ -74,8 +70,7 @@ const App = () => {
 
   const handleCreate = async newBlog => {
     try {
-      const createdNewBlog = await blogService.create(newBlog)
-      setBlogs(blog => blog.concat(createdNewBlog))
+      const createdNewBlog = await createBlog(newBlog)
       navigate('/')
 
       showNotification(
