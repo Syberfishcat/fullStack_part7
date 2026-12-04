@@ -18,6 +18,7 @@ import Notification from './components/Notification'
 import Blog from './components/Blog'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
+import Users from './components/Users'
 
 const App = () => {
   const blogs = useBlogs()
@@ -107,6 +108,9 @@ const App = () => {
           <Button color='inherit' component={Link} to='/'>
             blogs
           </Button>
+          <Button color='inherit' component={Link} to='/users'>
+            users
+          </Button>
           {user ? (
             <>
               <Button color='inherit' component={Link} to='/create'>
@@ -161,6 +165,7 @@ const App = () => {
               />
             }
           />
+          <Route path='/users' element={<Users />} />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
