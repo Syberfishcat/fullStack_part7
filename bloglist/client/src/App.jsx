@@ -22,7 +22,7 @@ import NotFound from './components/NotFound'
 
 const App = () => {
   const blogs = useBlogs()
-  const { initialize, createBlog } = useBlogActions()
+  const { initialize, createBlog, likeBlog, deleteBlog } = useBlogActions()
   const [user, setUser] = useState(null)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -84,17 +84,7 @@ const App = () => {
 
   const handleLike = async blog => {
     try {
-      const updatedBlog = await blogService.modify(blog.id, {
-        ...blog,
-        likes: blog.likes + 1,
-        user: blog.user.id
-      })
-
-      setBlogs(currentBlogs =>
-        currentBlogs.map(item =>
-          item.id === blog.id ? { ...item, ...updatedBlog } : item
-        )
-      )
+      await likeBlog(blog)
     } catch (e) {
       showNotification(e.message, 'error')
     }
@@ -110,9 +100,7 @@ const App = () => {
     }
 
     try {
-      await blogService.deleteBlog(blog.id)
-
-      setBlogs(blogs => blogs.filter(item => item.id !== blog.id))
+      await deleteBlog(blog)
       navigate('/')
     } catch (e) {
       showNotification(e.message, 'error')
