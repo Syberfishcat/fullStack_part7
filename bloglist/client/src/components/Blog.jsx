@@ -1,9 +1,25 @@
+import { useState } from 'react'
 import NotFound from './NotFound'
-import { Card, CardContent, Typography, Button, Box } from '@mui/material'
+import {
+  Card,
+  CardContent,
+  Typography,
+  Button,
+  Box,
+  TextField
+} from '@mui/material'
 
-const Blog = ({ blog, user, handleLike, handleDelete }) => {
+const Blog = ({ blog, user, handleLike, handleDelete, handleComment }) => {
+  const [comment, setComment] = useState('')
+
   if (!blog) {
     return <NotFound />
+  }
+
+  const addComment = event => {
+    event.preventDefault()
+    handleComment(blog, comment)
+    setComment('')
   }
 
   const canDelete = user?.username === blog.user.username
@@ -51,6 +67,21 @@ const Blog = ({ blog, user, handleLike, handleDelete }) => {
         <Typography variant='h6' sx={{ mt: 3 }}>
           comments
         </Typography>
+        <Box
+          component='form'
+          onSubmit={addComment}
+          sx={{ display: 'flex', gap: 1, my: 1 }}
+        >
+          <TextField
+            size='small'
+            label='add a comment'
+            value={comment}
+            onChange={({ target }) => setComment(target.value)}
+          />
+          <Button type='submit' variant='contained'>
+            add comment
+          </Button>
+        </Box>
         <ul>
           {blog.comments.map((comment, index) => (
             <li key={index}>{comment}</li>

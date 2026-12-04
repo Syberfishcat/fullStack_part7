@@ -23,7 +23,8 @@ import User from './components/User'
 
 const App = () => {
   const blogs = useBlogs()
-  const { initialize, createBlog, likeBlog, deleteBlog } = useBlogActions()
+  const { initialize, createBlog, likeBlog, deleteBlog, addComment } =
+    useBlogActions()
   const user = useUser()
   const { initialize: initializeUser, login, logout } = useUserActions()
   const [username, setUsername] = useState('')
@@ -99,6 +100,14 @@ const App = () => {
     }
   }
 
+  const handleComment = async (blog, comment) => {
+    try {
+      await addComment(blog, comment)
+    } catch (e) {
+      showNotification(e.message, 'error')
+    }
+  }
+
   return (
     <Container>
       <AppBar position='static'>
@@ -163,6 +172,7 @@ const App = () => {
                 user={user}
                 handleLike={handleLike}
                 handleDelete={handleDelete}
+                handleComment={handleComment}
               />
             }
           />
