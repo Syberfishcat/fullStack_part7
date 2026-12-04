@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNotificationActions } from './stores/notificationStore'
 import { useBlogs, useBlogActions } from './stores/blogStore'
+import { useUser, useUserActions } from './stores/userStore'
 import { Container, AppBar, Toolbar, Typography, Button } from '@mui/material'
 import {
   Routes,
@@ -14,8 +15,6 @@ import BlogList from './components/BlogList'
 import LoginForm from './components/LoginForm'
 import NewBlog from './components/NewBlog'
 import Notification from './components/Notification'
-import blogService from './services/blogs'
-import loginService from './services/login'
 import Blog from './components/Blog'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
@@ -23,7 +22,8 @@ import NotFound from './components/NotFound'
 const App = () => {
   const blogs = useBlogs()
   const { initialize, createBlog, likeBlog, deleteBlog } = useBlogActions()
-  const [user, setUser] = useState(null)
+  const user = useUser()
+  const { initialize: initializeUser, login, logout } = useUserActions()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const navigate = useNavigate()
@@ -36,24 +36,15 @@ const App = () => {
   }, [initialize])
 
   useEffect(() => {
-    const loggedUserJSON = window.localStorage.getItem('loginedUser')
-    if (loggedUserJSON) {
-      const loggedUser = JSON.parse(loggedUserJSON)
-
-      setUser(loggedUser)
-      blogService.setToken(loggedUser.token)
-    }
-  }, [])
+    initializeUser()
+  }, [initializeUser])
 
   const { showNotification } = useNotificationActions()
 
   const handleLogin = async event => {
     event.preventDefault()
     try {
-      const user = await loginService.login({ username, password })
-      window.localStorage.setItem('loginedUser', JSON.stringify(user))
-      blogService.setToken(user.token)
-      setUser(user)
+      await login({ username, password })
       setUsername('')
       setPassword('')
       navigate('/')
@@ -63,8 +54,7 @@ const App = () => {
   }
 
   const handleLogout = () => {
-    window.localStorage.removeItem('loginedUser')
-    setUser(null)
+    logout()
     navigate('/')
   }
 
