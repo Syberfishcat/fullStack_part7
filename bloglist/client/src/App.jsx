@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useNotificationActions } from './stores/notificationStore'
 import { Container, AppBar, Toolbar, Typography, Button } from '@mui/material'
 import {
   Routes,
@@ -21,7 +22,6 @@ import NotFound from './components/NotFound'
 const App = () => {
   const [blogs, setBlogs] = useState([])
   const [user, setUser] = useState(null)
-  const [notification, setNotification] = useState(null)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const navigate = useNavigate()
@@ -49,16 +49,7 @@ const App = () => {
     }
   }, [])
 
-  const showNotification = (message, type) => {
-    setNotification({
-      message,
-      type
-    })
-
-    setTimeout(() => {
-      setNotification(null)
-    }, 5000)
-  }
+  const { showNotification } = useNotificationActions()
 
   const handleLogin = async event => {
     event.preventDefault()
@@ -160,7 +151,7 @@ const App = () => {
         </Toolbar>
       </AppBar>
 
-      <Notification notification={notification} />
+      <Notification />
       <ErrorBoundary>
         <Routes>
           <Route path='/' element={<BlogList blogs={blogs} />} />
