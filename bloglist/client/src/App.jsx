@@ -19,6 +19,7 @@ import Blog from './components/Blog'
 import ErrorBoundary from './components/ErrorBoundary'
 import NotFound from './components/NotFound'
 import Users from './components/Users'
+import User from './components/User'
 
 const App = () => {
   const blogs = useBlogs()
@@ -166,6 +167,7 @@ const App = () => {
             }
           />
           <Route path='/users' element={<Users />} />
+          <Route path='/users/:id' element={<User />} />
           <Route path='*' element={<NotFound />} />
         </Routes>
       </ErrorBoundary>
