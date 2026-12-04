@@ -6,7 +6,10 @@ import {
   Typography,
   Button,
   Box,
-  TextField
+  TextField,
+  List,
+  ListItem,
+  ListItemText
 } from '@mui/material'
 
 const Blog = ({ blog, user, handleLike, handleDelete, handleComment }) => {
@@ -82,11 +85,13 @@ const Blog = ({ blog, user, handleLike, handleDelete, handleComment }) => {
             add comment
           </Button>
         </Box>
-        <ul>
+        <List dense>
           {blog.comments.map((comment, index) => (
-            <li key={index}>{comment}</li>
+            <ListItem key={index} divider>
+              <ListItemText primary={comment} />
+            </ListItem>
           ))}
-        </ul>
+        </List>
       </CardContent>
     </Card>
   )

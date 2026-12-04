@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { Typography } from '@mui/material'
+import {
+  Card,
+  CardContent,
+  Typography,
+  List,
+  ListItem,
+  ListItemText
+} from '@mui/material'
 import userService from '../services/users'
 
 const User = () => {
@@ -18,17 +25,25 @@ const User = () => {
   }
 
   return (
-    <div>
-      <Typography variant='h5' sx={{ my: 2 }}>
-        {user.name}
-      </Typography>
-      <Typography variant='h6'>added blogs</Typography>
-      <ul>
-        {user.blogs.map(blog => (
-          <li key={blog.id}>{blog.title}</li>
-        ))}
-      </ul>
-    </div>
+    <Card sx={{ mt: 2 }}>
+      <CardContent>
+        <Typography variant='h5' gutterBottom>
+          {user.name}
+        </Typography>
+        <Typography variant='h6'>added blogs</Typography>
+        {user.blogs.length === 0 ? (
+          <Typography color='text.secondary'>no blogs yet</Typography>
+        ) : (
+          <List dense>
+            {user.blogs.map(blog => (
+              <ListItem key={blog.id} divider>
+                <ListItemText primary={blog.title} />
+              </ListItem>
+            ))}
+          </List>
+        )}
+      </CardContent>
+    </Card>
   )
 }
 

@@ -7,7 +7,8 @@ import {
   TableContainer,
   TableHead,
   TableRow,
-  Typography
+  Typography,
+  Paper
 } from '@mui/material'
 import userService from '../services/users'
 
@@ -23,7 +24,7 @@ const Users = () => {
       <Typography variant='h5' sx={{ my: 2 }}>
         Users
       </Typography>
-      <TableContainer>
+      <TableContainer component={Paper}>
         <Table>
           <TableHead>
             <TableRow>
